@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="About GreenWorld: our mission, vision, values and team.">
+<title>GreenWorld — About Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><img src="../assets/enviroment-logo-with-the-bg-being-removed.png" alt="GreenWorld logo" onerror="this.style.display='none'">GreenWorld</div>
+  <div class="nav-links"><a href="index.html">Home</a><a href="about.html" class="active">About</a><a href="index.html#communities">Our Work</a></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    <button class="btn-signup" onclick="openModal()">Sign Up</button>
+    <button class="nav-burger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="index.html#communities">Our Work</a>
+  <button class="btn-signup" onclick="openModal()" style="width:fit-content">Sign Up</button>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <img src="../assets/enhanced-and-text-free-baner-ing.png" alt="">
+  <div class="page-header-content">
+    <p class="page-eyebrow">Our story</p>
+    <h1 class="page-title">About<br><em>Our Website</em></h1>
+  </div>
+</div>
+
+<!-- ABOUT INTRO -->
+<section class="about-section about-intro">
+  <div class="container about-intro-grid">
+    <div class="about-intro-text">
+      <p class="section-tag">Who we are</p>
+      <h2 class="section-title">A community built for the <em>planet</em></h2>
+      <p class="section-sub" style="margin-bottom:18px">GreenWorld is a platform dedicated to raising awareness about environmental issues and encouraging people to take real action. Our goal is to educate, inspire, and create a community that cares about the planet.</p>
+      <p class="section-sub">We believe that every person has a role to play in protecting the natural world — and that small actions, multiplied across millions of people, can restore and preserve the Earth for future generations.</p>
+      <button class="btn-primary" onclick="openModal()" style="margin-top:32px">Join Our Community</button>
+    </div>
+    <div class="about-intro-img"><img src="../assets/green-planet.png" alt="Green Planet" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="about-section mission-section">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">What drives us</p>
+    <h2 class="section-title" style="text-align:center">Our Mission &amp; <em>Vision</em></h2>
+    <div class="mv-grid">
+      <div class="mv-card"><div class="mv-icon">🎯</div><h3>Our Mission</h3><p>Our mission is to help people understand environmental problems and take meaningful steps toward solving them. We produce accessible, honest content that empowers communities to act — whether through reducing litter, cutting plastic, or advocating for cleaner public spaces.</p></div>
+      <div class="mv-card"><div class="mv-icon">🌍</div><h3>Our Vision</h3><p>We believe in a future where communities work together to protect and restore the Earth. A world where clean parks, unpolluted oceans, and thriving ecosystems are the norm — not the exception. Every GreenWorld member is a step closer to that world.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="about-section values-section">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">What we stand for</p>
+    <h2 class="section-title" style="text-align:center">Our Core <em>Values</em></h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon">📢</div><h3>Awareness</h3><p>We spread knowledge about real environmental issues in an honest, accessible way — cutting through misinformation and giving communities the facts they need to act.</p></div>
+      <div class="value-card"><div class="value-icon">⚡</div><h3>Action</h3><p>We encourage people to take small but powerful actions every day. From picking up litter to choosing reusable bags, real change starts with individual decisions.</p></div>
+      <div class="value-card"><div class="value-icon">🤝</div><h3>Community</h3><p>We bring people together — locally and globally — to make a collective difference. Our strength is in our numbers, our diversity, and our shared love of the planet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="about-section team-section">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">The people behind it</p>
+    <h2 class="section-title" style="text-align:center">Meet Our <em>Team</em></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="../assets/founder-kanveer.png" alt="Founder" loading="lazy" onerror="this.src='../assets/green-planet.png'">
+        <div class="team-card-body"><span class="team-tag">Founder</span><h3>Kanveer</h3><p>Passionate about protecting the environment and building communities that care about the planet's future.</p></div>
+      </div>
+      <div class="team-card">
+        <img src="../assets/developer-ethan.jpeg" alt="Developer" loading="lazy" onerror="this.src='../assets/green-planet.png'">
+        <div class="team-card-body"><span class="team-tag">Developer</span><h3>Ethan</h3><p>Builds and improves the website experience, making it easier than ever for people to connect with GreenWorld.</p></div>
+      </div>
+      <div class="team-card">
+        <img src="../assets/shawn-designer.jpeg" alt="Designer" loading="lazy" onerror="this.src='../assets/green-planet.png'">
+        <div class="team-card-body"><span class="team-tag">Designer</span><h3>Shawn</h3><p>Creates engaging and user-friendly designs that bring the GreenWorld mission to life visually.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div style="max-width:700px;margin:0 auto">
+    <p class="section-tag" style="color:rgba(255,255,255,.7)">Be part of the change</p>
+    <h2 class="section-title">Join Us &amp; <em style="color:#d4f5d4">Get Started</em></h2>
+    <p class="section-sub">Help protect our planet. Be part of the change and inspire those around you to act with purpose.</p>
+    <button class="btn-white" onclick="openModal()">Get Started Today</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 GreenWorld · Built with ♻️ for the planet &nbsp;|&nbsp; <a href="index.html">Home</a> &nbsp;|&nbsp; <a href="about.html">About</a></p>
+  <p style="margin-top:8px">A demo website project by Kirpal Singh</p>
+</footer>
+<div class="modal-overlay" id="signupModal" onclick="handleModalClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <h2>Join GreenWorld</h2>
+    <p>Sign up to start making a difference. (Demo only: nothing is sent or stored.)</p>
+    <div class="form-field"><label for="su-name">Your Name</label><input type="text" id="su-name" placeholder="Alex Green" autocomplete="name"><p class="form-error" id="err-name"></p></div>
+    <div class="form-field"><label for="su-email">Email Address</label><input type="email" id="su-email" placeholder="hello@example.com" autocomplete="email"><p class="form-error" id="err-email"></p></div>
+    <div class="form-field"><label for="su-pass">Password</label><input type="password" id="su-pass" placeholder="At least 9 characters"><p class="form-error" id="err-pass"></p></div>
+    <button class="btn-primary" onclick="submitSignup()" style="width:100%;border-radius:8px;margin-top:8px">Create Account</button>
+  </div>
+</div>
+<div class="ai-fab">
+  <div class="ai-window" id="aiWindow">
+    <div class="ai-header">
+      <div class="ai-header-left">
+        <div class="ai-avatar"><img src="../assets/icone-robot-vert.png" alt="" onerror="this.parentElement.textContent='🤖'"></div>
+        <div><div class="ai-name">GreenWorld Assistant</div><div class="ai-status">● Online</div></div>
+      </div>
+      <div class="ai-header-right"><button class="ai-clear" onclick="clearChat()">Clear</button><button class="ai-close-btn" onclick="toggleAI()" aria-label="Close chat">✕</button></div>
+    </div>
+    <div class="ai-messages" id="aiMessages"><div class="msg-bot">👋 Hi! I'm the GreenWorld assistant. Tap a question below to learn about environmental topics!</div></div>
+    <div class="ai-questions">
+      <p class="ai-q-label">Quick questions</p>
+      <button class="ai-q-btn" onclick="askQuestion(this)">Why do people litter?</button><button class="ai-q-btn" onclick="askQuestion(this)">What is littering and why is it a problem?</button><button class="ai-q-btn" onclick="askQuestion(this)">How do we stop littering?</button><button class="ai-q-btn" onclick="askQuestion(this)">How can I live eco-friendly?</button><button class="ai-q-btn" onclick="askQuestion(this)">What are the effects of plastic pollution?</button>
+    </div>
+  </div>
+  <button class="ai-fab-btn" onclick="toggleAI()" aria-label="Open chat assistant"><img src="../assets/icone-robot-vert.png" alt="" onerror="this.parentElement.textContent='🤖'"></button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

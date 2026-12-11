@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GreenWorld is a demo website about litter, pollution and everyday actions that help protect the planet.">
+<title>GreenWorld — Together We Can Restore The Planet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><img src="../assets/enviroment-logo-with-the-bg-being-removed.png" alt="GreenWorld logo" onerror="this.style.display='none'">GreenWorld</div>
+  <div class="nav-links"><a href="index.html" class="active">Home</a><a href="about.html">About</a><a href="#communities">Our Work</a></div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    <button class="btn-signup" onclick="openModal()">Sign Up</button>
+    <button class="nav-burger" onclick="toggleMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="#communities">Our Work</a>
+  <button class="btn-signup" onclick="openModal()" style="width:fit-content">Sign Up</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="../assets/enhanced-and-text-free-baner-ing.png" alt=""></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Protecting our planet — together</p>
+    <h1 class="hero-title">Together<br>We Can <em>Restore</em><br>The Planet</h1>
+    <p class="hero-sub">GreenWorld is a community-driven movement raising awareness about litter, pollution, and environmental harm — and inspiring real action in local communities.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})">Read Our Stories</button>
+      <button class="btn-outline" onclick="openModal()">Join the Movement</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">12k+</div><div class="stat-label">Community members</div></div>
+      <div><div class="stat-num">340t</div><div class="stat-label">Litter collected</div></div>
+      <div><div class="stat-num">80+</div><div class="stat-label">Communities reached</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-grid">
+    <div class="intro-text">
+      <p class="section-tag">Why it matters</p>
+      <h2 class="section-title">What happens if litter is <em>everywhere?</em></h2>
+      <p class="section-sub" style="margin-bottom:20px">If litter were everywhere on Earth, it would cause significant harm to the environment and wildlife. The accumulation of waste would contaminate land, water, and air, leading to pollution that damages ecosystems.</p>
+      <p class="section-sub">Wildlife would be at risk from ingesting or becoming entangled in plastic and other harmful materials. Clean water and fertile soil would be contaminated, affecting agriculture and human health. The overall quality of life for all living beings would decrease, with long-term consequences for biodiversity and climate stability.</p>
+    </div>
+    <div class="intro-img">
+      <img src="../assets/green-earth-img-for-home-page.png" alt="Green Earth" loading="lazy">
+      <div class="intro-badge">🌿 Every small action counts for our planet</div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="posts-section" id="posts">
+  <div class="posts-header">
+    <p class="section-tag">Latest stories</p>
+    <h2 class="section-title">From the <em>Community</em></h2>
+  </div>
+  <div class="posts-grid" id="postsGrid">
+    <div class="post-card"><img src="../assets/heart-second.jpg" alt="Eco Valentine's" loading="lazy"><div class="post-body"><p class="post-date">Feb 7, 2025</p><p class="post-title">Show the Planet Some Love: 9 Ways To Have An Eco-friendly Valentine's Day</p><p class="post-excerpt">Go green this Valentine's Day with sustainable gifts like plants or recycled cards. Choose experiences over things and wrap presents in eco-friendly materials.</p><p class="post-read-more">Read more →</p></div></div>
+    <div class="post-card"><img src="../assets/litred-img.jpg" alt="Eco friendly" loading="lazy"><div class="post-body"><p class="post-date">Feb 7, 2025</p><p class="post-title">How to be Eco-friendly</p><p class="post-excerpt">Live eco-friendly by reducing waste, reusing items, and choosing sustainable products. Save energy, support ethical brands, and make mindful choices to protect the planet.</p><p class="post-read-more">Read more →</p></div></div>
+    <div class="post-card"><img src="../assets/reallyu-dirty.jpg" alt="Planet Love" loading="lazy"><div class="post-body"><p class="post-date">Feb 7, 2025</p><p class="post-title">How to show the Planet some Love?</p><p class="post-excerpt">Show the planet some love by reducing waste, conserving energy, and supporting sustainable brands. Small actions can make a big difference.</p><p class="post-read-more">Read more →</p></div></div>
+  </div>
+  <div class="older-btn-wrap"><button class="btn-ghost" id="olderBtn" onclick="toggleOlderPosts()">« Older Entries</button></div>
+</section>
+
+<!-- CLEAN COMMUNITIES -->
+<section class="communities" id="communities">
+  <div class="container">
+    <p class="section-tag" style="text-align:center">Clean communities</p>
+    <h2 class="section-title" style="text-align:center;margin:0 auto 60px">Taking <em>Action</em></h2>
+    <div class="comm-grid">
+      <div class="comm-item">
+        <img src="../assets/comunitey-image-with-js.png" alt="Stop Littering" loading="lazy">
+        <div>
+          <h3 class="comm-heading">Stop Littering</h3>
+          <p class="comm-text">We should stop littering because it harms the environment, pollutes natural spaces, and threatens wildlife, causing long-term damage to ecosystems. Learn about our programs and take action in your community.</p>
+          <p class="comm-link">Learn about our programs →</p>
+        </div>
+        <button class="btn-primary" style="width:fit-content">Start Now</button>
+      </div>
+      <div class="comm-item">
+        <img src="../assets/reyscling-plastix.jpg" alt="Reduce Reuse Recycle" loading="lazy">
+        <div>
+          <h3 class="comm-heading">Reduce, Reuse, Recycle Plastic</h3>
+          <p class="comm-text">Reducing, reusing, and recycling plastic helps reduce pollution and protects wildlife from harmful waste. Plastic takes a long time to break down, so recycling saves resources and keeps trash out of landfills.</p>
+          <p class="comm-link">Find resources for living sustainably →</p>
+        </div>
+        <button class="btn-primary" style="width:fit-content">Start Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div style="max-width:700px;margin:0 auto">
+    <p class="section-tag" style="color:rgba(255,255,255,.7)">#KeepThePlanetHealthy</p>
+    <h2 class="section-title">Keep Our Parks <em style="color:#d4f5d4">Beautiful</em> and Clean</h2>
+    <p class="section-sub">Every step forward, no matter how small, carries the power to shape something greater. No path is set in stone, no dream too distant.</p>
+    <button class="btn-white" onclick="openModal()">Support the Cause</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 GreenWorld · Built with ♻️ for the planet &nbsp;|&nbsp; <a href="index.html">Home</a> &nbsp;|&nbsp; <a href="about.html">About</a></p>
+  <p style="margin-top:8px">A demo website project by Kirpal Singh</p>
+</footer>
+<div class="modal-overlay" id="signupModal" onclick="handleModalClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <h2>Join GreenWorld</h2>
+    <p>Sign up to start making a difference. (Demo only: nothing is sent or stored.)</p>
+    <div class="form-field"><label for="su-name">Your Name</label><input type="text" id="su-name" placeholder="Alex Green" autocomplete="name"><p class="form-error" id="err-name"></p></div>
+    <div class="form-field"><label for="su-email">Email Address</label><input type="email" id="su-email" placeholder="hello@example.com" autocomplete="email"><p class="form-error" id="err-email"></p></div>
+    <div class="form-field"><label for="su-pass">Password</label><input type="password" id="su-pass" placeholder="At least 9 characters"><p class="form-error" id="err-pass"></p></div>
+    <button class="btn-primary" onclick="submitSignup()" style="width:100%;border-radius:8px;margin-top:8px">Create Account</button>
+  </div>
+</div>
+<div class="ai-fab">
+  <div class="ai-window" id="aiWindow">
+    <div class="ai-header">
+      <div class="ai-header-left">
+        <div class="ai-avatar"><img src="../assets/icone-robot-vert.png" alt="" onerror="this.parentElement.textContent='🤖'"></div>
+        <div><div class="ai-name">GreenWorld Assistant</div><div class="ai-status">● Online</div></div>
+      </div>
+      <div class="ai-header-right"><button class="ai-clear" onclick="clearChat()">Clear</button><button class="ai-close-btn" onclick="toggleAI()" aria-label="Close chat">✕</button></div>
+    </div>
+    <div class="ai-messages" id="aiMessages"><div class="msg-bot">👋 Hi! I'm the GreenWorld assistant. Tap a question below to learn about environmental topics!</div></div>
+    <div class="ai-questions">
+      <p class="ai-q-label">Quick questions</p>
+      <button class="ai-q-btn" onclick="askQuestion(this)">Why do people litter?</button><button class="ai-q-btn" onclick="askQuestion(this)">What is littering and why is it a problem?</button><button class="ai-q-btn" onclick="askQuestion(this)">How do we stop littering?</button><button class="ai-q-btn" onclick="askQuestion(this)">How can I live eco-friendly?</button><button class="ai-q-btn" onclick="askQuestion(this)">What are the effects of plastic pollution?</button>
+    </div>
+  </div>
+  <button class="ai-fab-btn" onclick="toggleAI()" aria-label="Open chat assistant"><img src="../assets/icone-robot-vert.png" alt="" onerror="this.parentElement.textContent='🤖'"></button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

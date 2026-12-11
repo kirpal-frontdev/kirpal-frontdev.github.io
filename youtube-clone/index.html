@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>
+      YouTube clone
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+p{
+font-family: Roboto, Arial;
+margin-top: 0;
+margin-bottom: 0;
+}
+body{
+  margin: 0;
+  padding-top: 80px;
+  padding-left: 96px;
+  padding-right: 24px;
+  background-color: rgb(248, 248, 248);
+  font-family: Roboto, Arial;
+}
+
+.thumbnail{
+width: 100%;
+cursor: pointer;
+border-radius: 10px;
+}
+.thumbnail-2{
+width: 300px;
+display: block;
+}
+.video-perwive2{
+width: 300px;
+display: inline-block;
+margin-right: 15px;
+vertical-align: top;
+ 
+}
+
+.profile-picture{
+width: 36px;
+border-radius: 100px;
+cursor: pointer;
+}
+.video-title{
+margin-top: 0;
+font-size: 14px;
+font-weight: 500;
+line-height: 20px;
+margin-bottom: 10px;
+}
+.thumbnail-row{
+margin-bottom: 8px;
+position: relative;
+}
+.video-auther{
+font-size: 12px;
+color: rgb(96, 96, 96);
+margin-bottom: 9px;;
+margin-top: 0;
+}
+.video-stats{
+color: rgb(96, 96, 96);
+font-size: 12px;
+line-height: 0;
+margin-top: 0;
+}
+.channel-profile{
+display: inline-block;
+}
+.second-channle-picture{
+  display: inline-block;
+  width: 50px;
+}
+.second-video-info{
+  display: inline-block;
+  width: 200px;
+
+}
+.second-thumbnail-row{
+  margin-bottom: 8px;
+  position: relative;
+}
+.second-thumbnail{
+  width: 100%;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.second-profile-profile{
+  width: 36px;
+  border-radius: 100px;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.second-video-tittle{
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin-bottom: 7px;
+}
+.second-video-auther{
+  color: rgb(96, 96, 96);
+  font-size: 12px;
+  margin-top: 0;
+  margin-bottom: 9px;
+}
+.second-video-stats{
+  color: rgb(96, 96, 96);
+  font-size: 12px;
+  margin-top: 0;
+  line-height: 0;
+}
+.video-info-grid{
+  display: grid;
+  grid-template-columns: 50px 1fr;
+}
+.second-video-info-grid{
+  display: grid;
+  grid-template-columns: 50px 1fr;
+}
+.video-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 40px;
+}
+@media (max-width: 1415px) {
+  .video-grid{
+    grid-template-columns: 1fr 1fr 1fr ;
+  }
+}
+
+@media (max-width: 910px) {
+  .video-grid{
+    grid-template-columns: 1fr 1fr ;
+  }
+  
+  @media (max-width: 651px){
+    .video-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+}
+.third-thumbnail{
+  width: 100%;
+  border-radius: 9px;
+}
+.header{
+  height: 55px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: white; /*The -bottom is here because we only want the border at the bottom, not on all sides. instead of bpttom, if we put left, the border will only appear on the left. Same applies for top and right.*/
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: rgb(228, 228, 228);
+  z-index: 100;
+}
+.left-section{
+  align-items: center;
+  display: flex;
+}
+.hamburger-menu{
+  height: 24px;
+  margin-left: 24px;
+  margin-right: 24px;
+  cursor: pointer;
+}
+.youtube-logo{
+  height: 20px;
+} 
+.middle-section{
+  flex: 1;
+  margin-left: 70px;
+  margin-right: 35px;
+  max-width: 500px; /*So, this property says thatn the width can be less than 300px, but as soon as it grows to be over 300 px, we are going to limit it to 300px. So, when we will resize  the browser to be less than 300 px, the middle seaction(search bar) will short in deeinding on the  size of gthe browser. But when the broowser gets wider (bigger than  300 px) it it limite to 300 px because of this lin of the code (max-width:...;)*/
+  display: flex;
+  align-items: center;  
+}
+.search-button{
+  height: 40px;
+  width: 66px;
+  background-color: rgb(240, 240, 240,);
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(192, 192, 192);
+  margin-left: -1px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.search-button:active{
+  opacity: 0.7;
+}
+.search-icon{
+  height: 25px;
+}
+.voice-search-button{
+  height: 40px;
+  width: 40px;
+  border-radius: 20px;
+  border: none;
+  background-color: rgb(245, 245, 245);
+  cursor: pointer;
+}
+.voice-search-icon{
+  height: 24px;
+  
+}
+
+.search-bar{
+  flex: 1;
+  height: 36px;
+  font-size: 16px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: rgb(192, 192, 192);
+  border-radius: 2px;
+  box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.05);
+  width: 0;
+}
+.search-bar::placeholder{
+  font-size: 16px;
+  padding-left: 10px;
+
+}
+
+.right-section{
+  width: 180px;
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0; /*So, this means that no matter what happens, we are going to  keep this width (180px) and we are not going to shrink. So, 0 means don't shrink.*/
+}
+.upload-icon{
+  height: 24px;
+  cursor: pointer;
+}
+.youtube-apps-icon{
+height: 24px;
+cursor: pointer;
+}
+.notification-icon{
+height: 24px;
+cursor: pointer;
+}
+.notification-icon-container{
+  position: relative;
+}
+.notifications-count{
+  position: absolute;
+  top: -1px;
+  right: -5px;
+  color: white;
+  background-color: rgb(200, 0, 0);
+  font-size: 11px;
+  padding-left: 5px;
+  padding-right: 5px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  border-radius: 100px;
+}
+.current-user-picture{
+height: 32px;
+border-radius: 16px;
+cursor: pointer;
+}
+.sidebar{
+  position: fixed;
+  left: 0;
+  top: 55px;
+  bottom: 0;
+  background-color: white;
+  width: 72px;
+  z-index: 200;
+  padding-top: 5px;
+}
+.video-time{
+  background-color: black;
+  color: white;
+  position: absolute;
+  bottom: 8px;
+  right: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  padding-left: 4px;
+  padding-right: 4px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-radius: 2px;
+}
+.sidebar-link{
+  height: 74px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+}
+.sidebar-link:hover{
+  background-color: rgb(235, 235, 235);
+}
+.sidebar-link img /*.sidebar-link img. The unsuval thing is the img next to the sidebar-link. Now, this means that these styles will be applyed fo all of the images in the class sidebar-link.*/ {
+height: 24px;
+margin-bottom: 4px;
+}
+.sidebar-link div{
+  font-size: 10px;
+
+}
+.search-button, 
+.voice-search-button,
+.upload-icon-container,
+.youtubeapps-icon-container,
+.notification-icon-container
+{
+  display: flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+}
+.search-button .tooltip, 
+.voice-search-button .tooltip, 
+.upload-icon-container .tooltip,
+.youtubeapps-icon-container .tooltip,
+.notification-icon-container .tooltip{
+  position: absolute;
+  background-color: grey;
+  color: white;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 2px;
+  font-size:  12px;
+  bottom: -30px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none; /*This property means that when we hover over the its not going to do anything.*/
+  white-space: nowrap;
+}
+
+.search-button:hover .tooltip, 
+.voice-search-button:hover .tooltip,
+.upload-icon-container:hover .tooltip,
+.youtubeapps-icon-container:hover .tooltip,
+.notification-icon-container:hover .tooltip{
+  opacity: 1;
+  
+}
+.youtube-shorts{
+  width: 110px;
+  height: 60px;
+  display: block;
+}
+.youtuybe-shords-div{
+  width: 120px;
+}
+.imgs-divs{
+  border-style: solid;
+  width: 1800px;
+  height: 300px;
+}
+.marnus-out{
+width: 150px;
+height: 300px;
+}
+.marnus-out-img{
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+.text-of-marnus{
+  border-style:  solid;
+  height: 100px;
+  width: 150px;
+}
+.text{
+  margin-top: 30px;
+  font-weight: 500;
+  margin-top: 5px;
+  font-size: 13px;
+  display: inline-block;
+  margin-bottom: 0;
+}
+.video-stats-marnus{
+  margin-top: 9px;
+  color: grey;
+  font-size: 12px;
+  margin-top: 0;
+}
+.three-dots{
+margin-left: 130px;
+margin-top: 0;
+}
+.ind-aus-container{
+  display: inline-block;
+  margin-bottom:  0;
+}
+
+
+.featured-books-container {
+    background-image: url('Shb.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 20px 0;
+    /* Padding around the content */
+}
+
+.featured-books-section {
+    padding: 20px;
+}
+
+.book-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.book-gallery img {
+    width: 150px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 5px;
+    background-color: #fff;
+}
+.mrnus-section{
+  margin-bottom: 0px;
+}
+.marnus-section-div{
+display: inline-block;
+height: 350px;
+width: 153px;
+}
+.marnus-text-div-out{
+  margin-top: 0;
+  font-weight: 500;
+}
+.marnus-viwes{
+margin-top: 10px;
+font-size: 14px;
+color: rgb(96, 96, 96);
+}
+.second-marnus-section{
+display: inline-block;
+border-style: solid;
+height: 350px;
+width: 153px;
+margin-top: 0;
+}
+.three-dots{
+  display: inline-block;
+  margin-left: right;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+    </style>
+  </head>
+  <body>
+    
+    <header class="header">
+      <div class="left-section">
+        <img class="hamburger-menu" src="..//assets/hamburger-menu.svg">
+        <img class="youtube-logo" src="..//assets/youtube-logo (1).svg">
+      </div>
+      <div class="middle-section">
+        <input class="search-bar" type="text" placeholder="Seaerch">
+        
+        <button class="search-button">
+          <img class="search-icon" src="..//assets/search.svg">
+          <div class="tooltip">Search</div>
+        </button>
+        
+        <button class="voice-search-button">
+          <img class="voice-search-icon" src="..//assets/voice-search-icon.svg">
+          <div class="tooltip">Search with your voice</div>
+        </button>
+      </div>
+     
+      <div class="right-section">
+        
+        <div class="upload-icon-container">
+          <img class="upload-icon" src="..//assets/upload.svg">
+          <div class="tooltip">Create</div>
+        </div>
+        
+        <div class="youtubeapps-icon-container">
+          <img class="youtube-apps-icon" src="..//assets/youtube-apps.svg">
+          <div class="tooltip">YouTube apps</div>
+        </div>
+        
+        <div class="notification-icon-container">
+          <img class="notification-icon" src="..//assets/notifications.svg">
+          <div class="tooltip">Notifications</div>
+          <div class="notifications-count">
+            3
+          </div>
+        </div>
+        
+        <img class="current-user-picture" src="..//assets/my-channel.jpg">
+      </div>
+      
+    </header>
+    <nav class="sidebar">
+      <div class="sidebar-link">
+        <img src="..//assets/home.svg">
+        <div>Home</div>
+      </div>
+      <div class="sidebar-link">
+        <img src="..//assets/explore.svg">
+        <div>Explore</div>
+      </div>
+      <div class="sidebar-link">
+        <img src="..//assets/subscriptions.svg">
+        <div>Subscriptions</div>
+      </div>
+      <div class="sidebar-link">
+        <img src="..//assets/originals.svg">
+        <div>Originals</div>
+      </div>
+      <div class="sidebar-link">
+        <img src="..//assets/youtube-music.svg">
+        <div>YouTube Music</div>
+      </div>
+      <div class="sidebar-link">
+        <img src="..//assets/library.svg">
+        <div>Library</div>
+      </div>
+    </nav>
+    
+    
+    <main>
+      <div class="video-grid">
+        <div class="video-prewive">
+          <div class="thumbnail-row">
+            <a href="https://www.youtube.com/watch?v=n2RNcPRtAiY&ab_channel=MarquesBrownlee">
+              <img class="thumbnail" src="../assets/thumbnail-1.webp">
+          </a>        
+            <div class="video-time">
+             14:20
+            </div>
+          </div>
+          <div class="video-info-grid">
+            <div class="channel-picture">
+              <a href="https://www.youtube.com/@mkbhd">
+                <img class="profile-picture" src="../assets/channel-1.jpeg">
+                </a>               
+            </div>
+            <div class="video-info">
+              <p class="video-title">
+            Talking Tech and AI with Google CEO Sundar Pichai!
+            </p>
+            <p class="video-auther">
+            Marques Brownlee
+            </p>
+            <p class="video-stats">
+            3.4M viwes &#183; 6 mounths ago
+            </p>
+            </div>
+            </div>
+            </div>
+           
+           
+           
+           
+           
+           
+       <div class="second-video-prewive">
+      <div class="second-thumbnail-row">
+      <a href="https://www.youtube.com/watch?v=mP0RAo9SKZk"> <img class="second-thumbnail" src="../assets/thumbnail-2.webp"></a>
+       
+      <div class="video-time">
+        8:22
+      </div>
+      </div>
+      <div class="second-video-info-grid">
+      <div class="second-channel-profile">
+      <a href="https://www.youtube.com/@markiplier"><img class="second-profile-profile" src=../assets/channel-2.jpeg></a>
+      </div>
+      <div class="second-video-info">
+      <p class="second-video-tittle">
+      Try Not To Laugh Challenge #9
+      </p>
+      <p class="second-video-auther">
+      Markiplier
+      </p>
+      <p class="second-video-stats">
+      19M views &#183; 4 years ago
+      </p>
+      </div>
+      </div>
+      </div>
+      
+      
+      
+      
+      <div class="video-prewive">
+        <div class="thumbnail-row">
+          <a href="https://www.youtube.com/watch?v=BwfjneL67ZU"><img class="thumbnail" src="../assets/thumbnail-5.avif"></a>
+          <div class="video-time">
+            4:03
+          </div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture">
+            <a href="https://www.youtube.com/@RehaanRecords"><img class="profile-picture" src="../assets/channel-5.jpg"></a>
+          </div>
+          <div class="video-info">
+            <p class="video-title">
+              Champions Anthem (Official Video) Karan Aujla | Ikky | Latest Punjabi Songs 2023
+          </p>
+          <p class="video-auther">
+         Rehaan Records 
+          </p>
+          <p class="video-stats">
+          29M viwes &#183; 1 year ago
+          </p>
+          </div>
+          </div>
+          </div>
+         
+         
+         
+         
+         
+         
+     <div class="second-video-prewive">
+    <div class="second-thumbnail-row">
+    <a href="https://www.youtube.com/watch?v=UKInLPwr7wk"> <img class="thumbnail" src="../assets/thumbnial-4.avif"></a>
+    <div class="video-time">
+      3:11
+    </div>
+    </div>
+    <div class="second-video-info-grid">
+    <div class="second-channel-profile">
+    <a href="https://www.youtube.com/@SHUBHWORLDWIDE"><img class="second-profile-profile" src=../assets/channel-4.jpg></a>
+    </div>
+    <div class="second-video-info">
+    <p class="second-video-tittle">
+      Shubh - Buckle Up
+    </p>
+    <p class="second-video-auther">
+    Shubh
+    </p>
+    <p class="second-video-stats">
+    9.6M views &#183; 2 weeks ago
+    </p>
+    </div>
+    </div>
+    </div>
+    
+    <div class="video-prewive">
+      <div class="thumbnail-row">
+        <a href="https://www.youtube.com/watch?v=YphL3Whh5B0"><img class="thumbnail" src="../assets/thumbnail-3.avif"></a>
+        <div class="video-time">
+          8:28
+        </div>
+      </div>
+      <div class="video-info-grid">
+        <div class="channel-picture">
+          <a href="https://www.youtube.com/@ICC"><img class="profile-picture" src="../assets/channel-3.jpg"></a>
+        </div>
+        <div class="video-info">
+          <p class="video-title">
+            Cricket World Cup 2011 Final: India v Sri Lanka | Match Highlights
+        </p>
+        <p class="video-auther">
+        ICC
+        </p>
+        <p class="video-stats">
+        15M viwes &#183; 11 mounths ago
+        </p>
+        </div>
+        </div>
+        </div>
+  
+        <div class="video-prewive">
+          <div class="thumbnail-row">
+            <a href="https://www.youtube.com/watch?v=4DfVxVeqk2o&ab_channel=KaranAujla"><img class="thumbnail" src="../assets/thumbnail-8.avif"></a>
+            <div class="video-time">
+              3:42
+            </div>
+          </div>
+          <div class="video-info-grid">
+            <div class="channel-picture">
+              <a href="https://www.youtube.com/@KaranAujlaOfficial"><img class="profile-picture" src="../assets/channel-8.jpg"></a>
+            </div>
+            <div class="video-info">
+              <p class="video-title">
+                52 Bars (Official Video) Karan Aujla | Ikky | Four You EP | First Song | Latest Punjabi Songs 2023
+            </p>
+            <p class="video-auther">
+            Karan Aujla
+            </p>
+            <p class="video-stats">
+            140M viwes &#183; 2 years ago
+            </p>
+            </div>
+            </div>
+            </div>
+       
+       
+       
+       
+       
+       
+        <div class="video-prewive">
+          <div class="thumbnail-row">
+            <a href="https://www.youtube.com/watch?v=SM66GDRyIVY&t=41s&ab_channel=MrBeast"><img class="thumbnail" src="../assets/thumbnail-7.avif"></a>
+            <div class="video-time">
+              15:31
+            </div>
+          </div>
+          <div class="video-info-grid">
+            <div class="channel-picture">
+              <a href="https://www.youtube.com/@MrBeast"><img class="profile-picture" src="../assets/channel-7.jpg"></a>
+            </div>
+            <div class="video-info">
+              <p class="video-title">
+                I Helped 2,000 People Walk Again
+            </p>
+            <p class="video-auther">
+            MrBeast
+            </p>
+            <p class="video-stats">
+            79M viwes &#183; 3 weeks ago
+            </p>
+            </div>
+            </div>
+            </div>
+      
+            <div class="video-prewive">
+              <div class="thumbnail-row">
+                <a href="https://www.youtube.com/watch?v=G3e-cpL7ofc&t=22053s&ab_channel=SuperSimpleDev"><img class="thumbnail" src="../assets/thumbnail-9.avif"></a>
+                <div class="video-time">
+                  6:31:34
+                </div>
+              </div>
+              <div class="video-info-grid">
+                <div class="channel-picture">
+                  <a href="https://www.youtube.com/@SuperSimpleDev"><img class="profile-picture" src="../assets/channel-9.jpg"></a>
+                </div>
+                <div class="video-info">
+                  <p class="video-title">
+                    HTML & CSS Full Course - Beginner to pro
+                </p>
+                <p class="video-auther">
+                SuperSimpleDev
+                </p>
+                <p class="video-stats">
+                13M viwes &#183; 3 years ago
+                </p>
+                </div>
+                </div>
+                </div>
+  
+                <div class="video-prewive">
+                  <div class="thumbnail-row">
+                   <a href="https://www.youtube.com/watch?v=MmB9b5njVbA&ab_channel=Minecraft"><img class="thumbnail" src="../assets/thumbnial-9.avif"></a>
+                    <div class="video-time">
+                      1:00
+                    </div>
+                  </div>
+                  <div class="video-info-grid">
+                    <div class="channel-picture">
+                      <a href="https://www.youtube.com/@minecraft"><img class="profile-picture" src="../assets/channels-9.jpg"></a>
+                    </div>
+                    <div class="video-info">
+                      <p class="video-title">
+                        Cricket World Cup 2011 Final: India v Sri Lanka | Match Highlights
+                    </p>
+                    <p class="video-auther">
+                    Mincraft
+                    </p>
+                    <p class="video-stats">
+                    173M viwes &#183; 13 years ago
+                    </p>
+                    </div>
+                    </div>
+                    </div>
+  
+                    <div class="video-prewive">
+                      <div class="thumbnail-row">
+                        <a href="https://www.youtube.com/watch?v=MQdSwXo9ffw&ab_channel=KBCIndia"><img class="thumbnail" src="../assets/thumbnail-10.avif"></a>
+                        <div class="video-time">
+                          1:21:30
+                        </div>
+                      </div>
+                      <div class="video-info-grid">
+                        <div class="channel-picture">
+                          <a href="https://www.youtube.com/@KBCIndia"><img class="profile-picture" src="../assets/channel-10.jpg"></a>
+                        </div>
+                        <div class="video-info">
+                          <p class="video-title">
+                            रणनीतिक मैनेजर क्या 7.5 Crores जीतने की रणनीति बना के आये है? | Kaun Banega Crorepati Season 14
+                        </p>
+                        <p class="video-auther">
+                        KBC India
+                        </p>
+                        <p class="video-stats">
+                        7.5M viwes &#183; 1 year ago
+                        </p>
+                        </div>
+                        </div>
+                        </div>
+       
+      <div class="youtuybe-shords-div">
+        <div class="youtube-shorts-container">
+          <img class="youtube-shorts" src="../assets/youtube-shorts-logo.png"> 
+          </div>
+          
+          
+            
+          </div>
+          
+      </div>
+  
+      
+      
+      
+  
+      <div class="featured-books-container">
+        <div class="featured-books-section">
+            
+            <div class="book-gallery">
+                <div class="mrnus-section">
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/hUxB1yBPIF8"><img src="../assets/marnus.avif" alt="The Girl Who Died"></a>
+                  
+                  <p class="marnus-text-div-out">
+                    Smith stuck on 9,999 runs #AUSvIND
+                  </p>
+                  <p class="marnus-viwes">
+                    3.4M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/MAiAZmXL2zk"><img src="../assets/india-win.avif" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    
+                    Remember the day 29 June India win
+                    </p>
+                  <p class="marnus-viwes">
+                    100M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/s0V2j6IjbjY"> <img src="../assets/Gukesh.avif" alt="The Girl Who Died"></a>
+                  
+                  <p class="marnus-text-div-out">
+                    Gukesh winning moment
+                  </p>
+                  <p class="marnus-viwes">
+                    1.7M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/TRxMLLuWIhw"><img src="../assets/Mr-beast.avif" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    Subscribe For An iphone
+                  </p>
+                  <p class="marnus-viwes">
+                    51M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/JWQ4wwkalQo"><img src="../assets/clasrsen.avif" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    Sigma Magnus Carlsen
+                  </p>
+                  <p class="marnus-viwes">
+                    37M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/-mamIIkvDpE"><img src="../assets/Abishek.avif" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    Sharam The Starboy for India
+                  </p>
+                  <p class="marnus-viwes">
+                    134K viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/4hQJ1CvxONQ"><img src="../assets/shubh.avif" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    Shubh Buckle Up Edited Status
+                  </p>
+                  <p class="marnus-viwes">
+                    6.8M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/Az2lAW-yT6M"><img src="../assets/stop.jpg" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    Unusual stoppage at Adelaide Oval
+                  </p>
+                  <p class="marnus-viwes">
+                    4.8M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+                </div>
+  
+                
+                <div class="marnus-section-div">
+                  <a href="https://www.youtube.com/shorts/n7_a1PT7zhY"><img src="../assets/life-important.avif" alt="The Girl Who Died"></a>
+                  <p class="marnus-text-div-out">
+                    Camera man deserves a oscar
+                  </p>
+                  <p class="marnus-viwes">
+                    56M viwes
+                  </p>
+                  <div class="three-dots">
+                    &#8942;
+  
+                  </div>
+  
+                </div>
+                
+                </div>
+            </div>
+            
+        </div>
+    </div>
+      
+    <div class="video-grid">
+      <div class="video-prewive">
+        <div class="thumbnail-row">
+          <a href="https://www.youtube.com/watch?v=vizynGz5Mg8&ab_channel=GreenGoldKids">
+            <img class="thumbnail" src="../assets/thumabnial-11.avif">
+        </a>        
+          <div class="video-time">
+           31:55
+          </div>
+        </div>
+        <div class="video-info-grid">
+          <div class="channel-picture">
+            <a href="https://www.youtube.com/@GreenGoldKids">
+              <img class="profile-picture" src="../assets/channel-11.jpg">
+              </a>               
+          </div>
+          <div class="video-info">
+            <p class="video-title">
+              Chhota Bheem - Alibaba 40 Chor | Cartoons for Kids | Fun Kids Videos in Hindi
+          </p>
+          <p class="video-auther">
+            Green Gold Kids
+          </p>
+          <p class="video-stats">
+          300K viwes &#183; 1 mounth ago
+          </p>
+          </div>
+          </div>
+          </div>
+  
+          <div class="video-prewive">
+            <div class="thumbnail-row">
+              <a href="https://www.youtube.com/watch?v=EerdGm-ehJQ&t=276s&ab_channel=SuperSimpleDev"><img class="thumbnail" src="../assets/thumbnail-12.avif"></a>
+              <div class="video-time">
+                22:15:56
+              </div>
+            </div>
+            <div class="video-info-grid">
+              <div class="channel-picture">
+                <a href="https://www.youtube.com/@SuperSimpleDev"><img class="profile-picture" src="../assets/channel-9.jpg"></a>
+              </div>
+              <div class="video-info">
+                <p class="video-title">
+                  JavaScript Tutorial Full Course - Beginner to Pro
+  
+              </p>
+              <p class="video-auther">
+              SuperSimpleDev
+              </p>
+              <p class="video-stats">
+              13M viwes &#183; 3 years ago
+              </p>
+              </div>
+              </div>
+              </div>
+  
+              <div class="video-prewive">
+                <div class="thumbnail-row">
+                  <a href="https://www.youtube.com/watch?v=AFEZzf9_EHk&ab_channel=ICC"><img class="thumbnail" src="../assets/thumbnial-13.avif"></a>
+                  <div class="video-time">
+                    6:15
+                  </div>
+                </div>
+                <div class="video-info-grid">
+                  <div class="channel-picture">
+                    <a href="https://www.youtube.com/@ICC"><img class="profile-picture" src="../assets/channel-3.jpg"></a>
+                  </div>
+                  <div class="video-info">
+                    <p class="video-title">
+                      Rohit Sharma Hits 140! | India v Pakistan - Match Highlights | ICC Cricket World Cup 2019
+                  </p>
+                  <p class="video-auther">
+                  ICC
+                  </p>
+                  <p class="video-stats">
+                  115M viwes &#183; 5 years ago
+                  </p>
+                  </div>
+                  </div>
+                  </div>
+  
+                  <div class="video-prewive">
+                    <div class="thumbnail-row">
+                      <a href="https://www.youtube.com/watch?v=SiKfBBoF51w&ab_channel=SHUBH"><img class="thumbnail" src="../assets/thumbnail-14.avif"></a>
+                      <div class="video-time">
+                        2:33
+                      </div>
+                    </div>
+                    <div class="video-info-grid">
+                      <div class="channel-picture">
+                        <a href="https://www.youtube.com/@SHUBHWORLDWIDE"><img class="profile-picture" src="../assets/channel-4.jpg"></a>
+                      </div>
+                      <div class="video-info">
+                        <p class="video-title">
+                          Shubh - Fell For You (Official Audio)
+                      </p>
+                      <p class="video-auther">
+                      Shubh
+                      </p>
+                      <p class="video-stats">
+                      4.8M viwes &#183; 2 weeks ago
+                      </p>
+                      </div>
+                      </div>
+                      </div>
+  
+                      <div class="video-prewive">
+                        <div class="thumbnail-row">
+                          <a href="https://www.youtube.com/watch?v=8OMqAFg24MM&ab_channel=WWE"><img class="thumbnail" src="../assets/thumbnial-15.avif"></a>
+                          <div class="video-time">
+                            1:09:23
+                          </div>
+                        </div>
+                        <div class="video-info-grid">
+                          <div class="channel-picture">
+                            <a href="https://www.youtube.com/@WWE"><img class="profile-picture" src="../assets/chanel-15.jpg"></a>
+                          </div>
+                          <div class="video-info">
+                            <p class="video-title">
+                              FULL MATCH: Roman Reigns & The Rock vs. Cody Rhodes & Seth Rollins: WrestleMania XL Saturday
+                          </p>
+                          <p class="video-auther">
+                          WWE
+                          </p>
+                          <p class="video-stats">
+                          107 viwes &#183; 3 mounths ago
+                          </p>
+                          </div>
+                          </div>
+                          </div>
+  
+                          <div class="video-prewive">
+                            <div class="thumbnail-row">
+                              <a href="https://www.youtube.com/watch?v=T7M3PpjBZzw"><img class="thumbnail" src="../assets/Thumbnail-16.avif">
+                              </a>
+                              <div class="video-time">
+                                8:08
+                              </div>
+                            </div>
+                            <div class="video-info-grid">
+                              <div class="channel-picture">
+                                <a href="https://www.youtube.com/@MrBeast2"><img class="profile-picture" src="../assets/channel-16.jpg">
+                                </a>
+                              </div>
+                              <div class="video-info">
+                                <p class="video-title">
+                                  How I Get Over 100,000,000 Views Per Video
+                              </p>
+                              <p class="video-auther">
+                              MrBeast 2
+                              </p>
+                              <p class="video-stats">
+                              48.7M viwes &#183; 2 mounths ago
+                              </p>
+                              </div>
+                              </div>
+                              </div>
+  
+                              <div class="video-prewive">
+                                <div class="thumbnail-row">
+                                  <a href="https://www.youtube.com/watch?v=HIGtLRnGCD4"><img class="thumbnail" src="../assets/thumbnail-18.avif">
+                                  </a>
+                                  <div class="video-time">
+                                    5:04
+                                  </div>
+                                </div>
+                                <div class="video-info-grid">
+                                  <div class="channel-picture">
+                                    <a href="https://www.youtube.com/@MillionaireUK"><img class="profile-picture" src="../assets/channels-18.jpg">
+                                    </a>
+                                  </div>
+                                  <div class="video-info">
+                                    <p class="video-title">
+                                      The Truth Behind The Cheater | Who Wants To Be A Millionaire?
+                                  </p>
+                                  <p class="video-auther">
+                                  Who Wants To Be A Millionaire
+                                  </p>
+                                  <p class="video-stats">
+                                  34M viwes &#183; 7 years ago
+                                  </p>
+                                  </div>
+                                  </div>
+                                  </div>
+  
+                                  <div class="video-prewive">
+                                    <div class="thumbnail-row">
+                                      <a href="https://www.youtube.com/watch?v=vBTLapxfEOU&ab_channel=cricket.com.au"><img class="thumbnail" src="../assets/thumbnail-19.avif">
+                                      </a>
+                                      <div class="video-time">
+                                        1:21
+                                      </div>
+                                    </div>
+                                    <div class="video-info-grid">
+                                      <div class="channel-picture">
+                                        <a href="https://www.youtube.com/@cricketcomau"><img class="profile-picture" src="../assets/channel-19.jpg">
+                                        </a>
+                                      </div>
+                                      <div class="video-info">
+                                        <p class="video-title">
+                                          Bumrah fires up with final-ball wicket in spicy ending | Australia v India 2024-25
+                                      </p>
+                                      <p class="video-auther">
+                                      cricket.com.au
+                                      </p>
+                                      <p class="video-stats">
+                                      9.4M viwes &#183; 1 mounth ago
+                                      </p>
+                                      </div>
+                                      </div>
+                                      </div>
+  
+                                      <div class="video-prewive">
+                                        <div class="thumbnail-row">
+                                          <a href="https://www.youtube.com/watch?v=d2ofxg8pHfQ&ab_channel=SHUBH"> <img class="thumbnail" src="../assets/thumbnail-20.avif">
+                                          </a>
+                                          <div class="video-time">
+                                            3:48
+                                          </div>
+                                        </div>
+                                        <div class="video-info-grid">
+                                          <div class="channel-picture">
+                                            <a href="https://www.youtube.com/@SHUBHWORLDWIDE"><img class="profile-picture" src="../assets/channel-4.jpg">
+                                            </a>
+                                          </div>
+                                          <div class="video-info">
+                                            <p class="video-title">
+                                              Shubh - King Shit (Official Audio)
+                                          </p>
+                                          <p class="video-auther">
+                                          SHUBH
+                                          </p>
+                                          <p class="video-stats">
+                                          128M viwes &#183; 1 year ago
+                                          </p>
+                                          </div>
+                                          </div>
+                                          </div>
+  
+                                          <div class="video-prewive">
+                                            <div class="thumbnail-row">
+                                              <a href="https://www.youtube.com/watch?v=SdrG9whEZ_w&ab_channel=Beluga"><img class="thumbnail" src="../assets/thumbnail-21.avif">
+                                              </a>
+                                              <div class="video-time">
+                                                2:44
+                                              </div>
+                                            </div>
+                                            <div class="video-info-grid">
+                                              <div class="channel-picture">
+                                                <a href="https://www.youtube.com/@Beluga1"><img class="profile-picture" src="../assets/channels-21.jpg">
+                                                </a>
+                                              </div>
+                                              <div class="video-info">
+                                                <p class="video-title">
+                                                  If You Had 1 Minute to Live...
+                                              </p>
+                                              <p class="video-auther">
+                                              Beluga
+                                              </p>
+                                              <p class="video-stats">
+                                              13M viwes &#183; 3 years ago
+                                              </p>
+                                              </div>
+                                              </div>
+                                              </div>
+  
+                                              <div class="video-prewive">
+                                                <div class="thumbnail-row">
+                                                  <a href="https://www.youtube.com/watch?v=kvymoFdjuHw&ab_channel=Asia%27sGotTalent"><img class="thumbnail" src="../assets/thumbnail-22.avif">
+                                                  </a>
+                                                  <div class="video-time">
+                                                    5:41
+                                                  </div>
+                                                </div>
+                                                <div class="video-info-grid">
+                                                  <div class="channel-picture">
+                                                    <a href="https://www.youtube.com/@AsiasGotTalent">
+                                                      <img class="profile-picture" src="../assets/channel-22.jpg">
+                                                    </a>
+                                                  </div>
+                                                  <div class="video-info">
+                                                    <p class="video-title">
+                                                      15 Year Old YAASHWIN SARAWANAN Is A HUMAN CALCULATOR! | Asia's Got Talent 2019 on AXN Asia
+                                                  </p>
+                                                  <p class="video-auther">
+                                                  Asia's Got Tallent
+                                                  </p>
+                                                  <p class="video-stats">
+                                                  81M viwes &#183; 5 years ago
+                                                  </p>
+                                                  </div>
+                                                  </div>
+                                                  </div>
+  
+                                                  <div class="video-prewive">
+                                                    <div class="thumbnail-row">
+                                                      <a href="https://www.youtube.com/watch?v=77ZF50ve6rs&ab_channel=LecturesbyWalterLewin.Theywillmakeyou%E2%99%A5Physics.">
+                                                        <img class="thumbnail" src="../assets/thumbnail-23.avif">
+                                                      </a>
+                                                      <div class="video-time">
+                                                        3:18
+                                                      </div>
+                                                    </div>
+                                                    <div class="video-info-grid">
+                                                      <div class="channel-picture">
+                                                        <a href="https://www.youtube.com/@lecturesbywalterlewin.they9259">
+                                                          <img class="profile-picture" src="../assets/channels-23.jpg">
+                                                        </a>
+                                                      </div>
+                                                      <div class="video-info">
+                                                        <p class="video-title">
+                                                          When a physics teacher knows his stuff !!
+                                                      </p>
+                                                      <p class="video-auther">
+                                                        Lectures by Walter Lewin. They will make you ♥ Physics.
+                                                      </p>
+                                                      <p class="video-stats">
+                                                      54M viwes &#183; 8 years ago
+                                                      </p>
+                                                      </div>
+                                                      </div>
+                                                      </div>
+  
+                                                      <div class="video-prewive">
+                                                        <div class="thumbnail-row">
+                                                          <a href="https://www.youtube.com/watch?v=TU1HQnU_9ME&ab_channel=RehaanRecords">
+                                                            <img class="thumbnail" src="../assets/thumbnail-24.avif">
+                                                          </a>
+                                                          <div class="video-time">
+                                                            3:04
+                                                          </div>
+                                                        </div>
+                                                        <div class="video-info-grid">
+                                                          <div class="channel-picture">
+                                                            <a href="https://www.youtube.com/@RehaanRecords">
+                                                              <img class="profile-picture" src="../assets/channel-5.jpg">
+                                                            </a>
+                                                          </div>
+                                                          <div class="video-info">
+                                                            <p class="video-title">
+                                                              SIFAR SAFAR (Music Video) KARAN AUJLA | LATEST PUNJABI SONGS 2024
+                                                          </p>
+                                                          <p class="video-auther">
+                                                          Rehaan Records
+                                                          </p>
+                                                          <p class="video-stats">
+                                                          39M viwes &#183; 3 mounths ago
+                                                          </p>
+                                                          </div>
+                                                          </div>
+                                                          </div>
+  
+                                                          <div class="video-prewive">
+                                                            <div class="thumbnail-row">
+                                                              <a href="https://www.youtube.com/watch?v=JvGwemy1uEY&ab_channel=ChessBaseIndia">
+                                                                <img class="thumbnail" src="../assets/Thumbanil-25.avif">
+                                                              </a>
+                                                              <div class="video-time">
+                                                                1:09
+                                                              </div>
+                                                            </div>
+                                                            <div class="video-info-grid">
+                                                              <div class="channel-picture">
+                                                                <a href="https://www.youtube.com/@ChessBaseIndiachannel">
+                                                                  <img class="profile-picture" src="../assets/channel-25.jpg">
+                                                                </a>
+                                                              </div>
+                                                              <div class="video-info">
+                                                                <p class="video-title">
+                                                                  Gukesh receives India's highest sporting honour - Major Dhyan Chand Khel Ratna Award
+                                                              </p>
+                                                              <p class="video-auther">
+                                                              ChessBase India
+                                                              </p>
+                                                              <p class="video-stats">
+                                                              1M viwes &#183; 2 weeks ago
+                                                              </p>
+                                                              </div>
+                                                              </div>
+                                                              </div>
+  
+                                                              <div class="video-prewive">
+                                                                <div class="thumbnail-row">
+                                                                  <a href="https://www.youtube.com/watch?v=3yiWqnKl7lQ&ab_channel=ICC">
+                                                                    <img class="thumbnail" src="../assets/thumbnail-30.avif">
+                                                                  </a>
+                                                                  <div class="video-time">
+                                                                    4: 47
+                                                                  </div>
+                                                                </div>
+                                                                <div class="video-info-grid">
+                                                                  <div class="channel-picture">
+                                                                    <a href="https://www.youtube.com/@ICC">
+                                                                      <img class="profile-picture" src="../assets/channel-3.jpg">
+                                                                    </a>
+                                                                  </div>
+                                                                  <div class="video-info">
+                                                                    <p class="video-title">
+                                                                      The Epic Montage | T20 World Cup 2024 Final
+                                                                  </p>
+                                                                  <p class="video-auther">
+                                                                  ICC
+                                                                  </p>
+                                                                  <p class="video-stats">
+                                                                  7.3M viwes &#183; 7 mounths ago
+                                                                  </p>
+                                                                  </div>
+                                                                  </div>
+                                                                </div>
+    </main>
+    
+
+                                                                
+
+  </body>
+</html>
